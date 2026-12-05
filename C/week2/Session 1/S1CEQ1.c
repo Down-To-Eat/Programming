@@ -1,9 +1,0 @@
-//week2s1ceQ1
-
-
-
-void Growth(double *population, double initial_growth, double time,double growth_rate){
-    *population = initial_growth * exp(growth_rate * time);    
-}
-
-
