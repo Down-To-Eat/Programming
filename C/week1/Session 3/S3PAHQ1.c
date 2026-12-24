@@ -1,28 +1,32 @@
 #include <stdio.h>
+#include <string.h>
 int main() {
-    int n, i, count = 0;
-    int a[10];
-    scanf("%d", &n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &a[i]);
-        if (a[i] < 0) {
+    char str[1001], word[101];
+    int i, j, count = 0;
+    fgets(str, sizeof(str), stdin);
+    scanf("%100s", word);
+    int len1 = strlen(str);
+    int len2 = strlen(word);
+    for (i = 0; i <= len1 - len2; i++) {
+        for (j = 0; j < len2; j++) {
+            if (str[i + j] != word[j]) {
+                break;
+            }
+        }
+        if (j == len2) {
             count++;
         }
     }
-    if (count == 0) {
-        printf("No negative elements in the array");
-    } else {
-        printf("Total negative elements in array = %d", count);
-    }
+    printf("%d", count);
     return 0;
 }
 // Sample Input 1
-// 3
-// -1000 -99 1000
+// I felt happy because I saw the others were happy and bec happy
+// happy
 // Sample Output 1
-// Total negative elements in array = 2
+// 3
 // Sample Input 2
-// 5
-// 6 3 2 1 9
+// If you tell the truth, you don't have to remember anything
+// truth
 // Sample Output 2
-// No negative elements in the array
+// 1
